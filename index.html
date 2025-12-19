@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>讲座逐字稿生成器 - Speech Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 背景粒子容器 -->
+    <canvas id="particles"></canvas>
+    
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🎓 讲座逐字稿生成器</h1>
+            <p class="subtitle">基于AI的45分钟讲座内容生成工具</p>
+        </header>
+
+        <!-- 配置面板 -->
+        <div class="config-panel">
+            <div class="form-group">
+                <label for="ai-provider">
+                    <span class="label-icon">🤖</span>
+                    AI服务商
+                </label>
+                <select id="ai-provider" class="input-field">
+                    <option value="deepseek">Deepseek</option>
+                    <option value="openai">OpenAI</option>
+                    <option value="anthropic">Anthropic Claude</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="api-key">
+                    <span class="label-icon">🔑</span>
+                    API密钥
+                </label>
+                <input 
+                    type="password" 
+                    id="api-key" 
+                    class="input-field" 
+                    placeholder="输入你的API密钥"
+                >
+                <small class="hint">密钥仅存储在本地浏览器中，不会上传到任何服务器</small>
+            </div>
+
+            <div class="form-group">
+                <label for="topic">
+                    <span class="label-icon">📝</span>
+                    讲座主题
+                </label>
+                <input 
+                    type="text" 
+                    id="topic" 
+                    class="input-field" 
+                    placeholder="例如：人工智能的发展历程与未来展望"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="additional-info">
+                    <span class="label-icon">💡</span>
+                    额外要求（可选）
+                </label>
+                <textarea 
+                    id="additional-info" 
+                    class="input-field textarea-field" 
+                    rows="3"
+                    placeholder="例如：重点关注技术应用、面向大学生群体、需要包含案例分析等"
+                ></textarea>
+            </div>
+
+            <button id="generate-btn" class="btn btn-primary">
+                <span class="btn-icon">✨</span>
+                生成讲座稿
+            </button>
+        </div>
+
+        <!-- 进度指示器 -->
+        <div id="progress-panel" class="progress-panel hidden">
+            <div class="progress-content">
+                <div class="spinner"></div>
+                <div class="progress-text">
+                    <h3 id="progress-title">正在生成讲座内容...</h3>
+                    <p id="progress-desc">这可能需要1-2分钟，请耐心等待</p>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- 日志面板 -->
+        <div id="log-panel" class="log-panel hidden">
+            <div class="panel-header">
+                <h3>
+                    <span class="panel-icon">📊</span>
+                    处理日志
+                </h3>
+                <button id="clear-log-btn" class="btn btn-small">清空</button>
+            </div>
+            <div id="log-content" class="log-content"></div>
+        </div>
+
+        <!-- 结果面板 -->
+        <div id="result-panel" class="result-panel hidden">
+            <div class="panel-header">
+                <h3>
+                    <span class="panel-icon">📄</span>
+                    生成结果
+                </h3>
+                <div class="button-group">
+                    <button id="copy-btn" class="btn btn-secondary">
+                        <span class="btn-icon">📋</span>
+                        复制LaTeX代码
+                    </button>
+                    <button id="download-btn" class="btn btn-secondary">
+                        <span class="btn-icon">💾</span>
+                        下载.tex文件
+                    </button>
+                </div>
+            </div>
+            
+            <div class="result-tabs">
+                <button class="tab-btn active" data-tab="preview">预览</button>
+                <button class="tab-btn" data-tab="latex">LaTeX代码</button>
+            </div>
+
+            <div id="preview-tab" class="tab-content active">
+                <div id="preview-content" class="preview-content"></div>
+            </div>
+
+            <div id="latex-tab" class="tab-content">
+                <pre id="latex-content" class="latex-content"></pre>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>💡 提示：此应用完全在浏览器中运行，所有数据仅存储在本地</p>
+            <p class="copyright">© 2025 Speech Generator | 开源项目</p>
+        </footer>
+    </div>
+
+    <!-- Toast通知 -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

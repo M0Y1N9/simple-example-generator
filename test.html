@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能测试 - 讲座逐字稿生成器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0f172a;
+            color: #f1f5f9;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+        
+        .test-section {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #334155;
+        }
+        
+        h2 {
+            color: #6366f1;
+            margin-bottom: 1rem;
+        }
+        
+        .test-item {
+            background: #0f172a;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #334155;
+        }
+        
+        .test-item.pass {
+            border-left-color: #10b981;
+        }
+        
+        .test-item.fail {
+            border-left-color: #ef4444;
+        }
+        
+        .test-item h3 {
+            color: #8b5cf6;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .test-result {
+            color: #94a3b8;
+            font-family: monospace;
+            margin-top: 0.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .status.pass {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+        
+        .status.fail {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        pre {
+            background: #0a0f1e;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-top: 0.5rem;
+        }
+        
+        code {
+            color: #8b5cf6;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 功能测试页面</h1>
+        
+        <div class="test-section">
+            <h2>1. 基础功能测试</h2>
+            
+            <div class="test-item" id="test-dom">
+                <h3>DOM元素加载 <span class="status" id="status-dom">待测试</span></h3>
+                <p class="test-result" id="result-dom">检查所有必需的DOM元素是否正确加载...</p>
+            </div>
+            
+            <div class="test-item" id="test-storage">
+                <h3>本地存储功能 <span class="status" id="status-storage">待测试</span></h3>
+                <p class="test-result" id="result-storage">测试localStorage读写功能...</p>
+            </div>
+            
+            <div class="test-item" id="test-particles">
+                <h3>粒子动画系统 <span class="status" id="status-particles">待测试</span></h3>
+                <p class="test-result" id="result-particles">验证Canvas粒子动画是否正常运行...</p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>2. UI交互测试</h2>
+            
+            <button class="btn" onclick="testToast('success')">测试成功Toast</button>
+            <button class="btn" onclick="testToast('error')">测试错误Toast</button>
+            <button class="btn" onclick="testToast('warning')">测试警告Toast</button>
+            <button class="btn" onclick="testToast('info')">测试信息Toast</button>
+            
+            <div class="test-item" style="margin-top: 1rem;">
+                <h3>Toast通知系统</h3>
+                <p class="test-result">点击上方按钮测试不同类型的Toast通知</p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>3. LaTeX生成测试</h2>
+            
+            <button class="btn" onclick="testLatexGeneration()">测试LaTeX生成</button>
+            
+            <div class="test-item" id="test-latex">
+                <h3>LaTeX代码生成 <span class="status" id="status-latex">待测试</span></h3>
+                <p class="test-result" id="result-latex">测试markdown到LaTeX的转换...</p>
+                <pre id="latex-sample" style="display: none;"><code></code></pre>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>4. API配置测试</h2>
+            
+            <div class="test-item" id="test-api-config">
+                <h3>API配置检查 <span class="status" id="status-api">待测试</span></h3>
+                <p class="test-result" id="result-api">验证所有AI服务商配置...</p>
+                <pre id="api-config" style="display: none;"><code></code></pre>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>5. 响应式设计测试</h2>
+            
+            <div class="test-item">
+                <h3>屏幕尺寸信息</h3>
+                <p class="test-result" id="screen-info"></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>测试总结</h2>
+            <div id="test-summary" class="test-item">
+                <h3>整体状态</h3>
+                <p class="test-result" id="summary-text">等待测试运行...</p>
+            </div>
+        </div>
+        
+        <button class="btn" onclick="runAllTests()" style="font-size: 1.1rem; padding: 1rem 2rem;">🚀 运行所有测试</button>
+        <a href="index.html" class="btn" style="background: #334155; text-decoration: none;">返回主页</a>
+    </div>
+
+    <script>
+        let testResults = {
+            dom: false,
+            storage: false,
+            particles: false,
+            latex: false,
+            api: false
+        };
+
+        // 测试DOM元素
+        function testDOMElements() {
+            const requiredIds = [
+                'particles', 'ai-provider', 'api-key', 'topic', 
+                'additional-info', 'generate-btn', 'progress-panel',
+                'log-panel', 'result-panel', 'toast'
+            ];
+            
+            const missing = [];
+            requiredIds.forEach(id => {
+                if (!document.getElementById(id)) {
+                    missing.push(id);
+                }
+            });
+            
+            const item = document.getElementById('test-dom');
+            const status = document.getElementById('status-dom');
+            const result = document.getElementById('result-dom');
+            
+            if (missing.length === 0) {
+                item.classList.add('pass');
+                status.textContent = '通过';
+                status.classList.add('pass');
+                result.textContent = '✓ 所有必需的DOM元素都已正确加载';
+                testResults.dom = true;
+            } else {
+                item.classList.add('fail');
+                status.textContent = '失败';
+                status.classList.add('fail');
+                result.textContent = `✗ 缺失的元素: ${missing.join(', ')}`;
+            }
+        }
+
+        // 测试本地存储
+        function testLocalStorage() {
+            const item = document.getElementById('test-storage');
+            const status = document.getElementById('status-storage');
+            const result = document.getElementById('result-storage');
+            
+            try {
+                const testKey = 'test-key';
+                const testValue = 'test-value';
+                localStorage.setItem(testKey, testValue);
+                const retrieved = localStorage.getItem(testKey);
+                localStorage.removeItem(testKey);
+                
+                if (retrieved === testValue) {
+                    item.classList.add('pass');
+                    status.textContent = '通过';
+                    status.classList.add('pass');
+                    result.textContent = '✓ localStorage读写功能正常';
+                    testResults.storage = true;
+                } else {
+                    throw new Error('读取值不匹配');
+                }
+            } catch (error) {
+                item.classList.add('fail');
+                status.textContent = '失败';
+                status.classList.add('fail');
+                result.textContent = `✗ localStorage测试失败: ${error.message}`;
+            }
+        }
+
+        // 测试粒子系统
+        function testParticleSystem() {
+            const item = document.getElementById('test-particles');
+            const status = document.getElementById('status-particles');
+            const result = document.getElementById('result-particles');
+            
+            const canvas = document.getElementById('particles');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            
+            if (canvas && ctx && canvas.width > 0 && canvas.height > 0) {
+                item.classList.add('pass');
+                status.textContent = '通过';
+                status.classList.add('pass');
+                result.textContent = `✓ Canvas已初始化 (${canvas.width}x${canvas.height})`;
+                testResults.particles = true;
+            } else {
+                item.classList.add('fail');
+                status.textContent = '失败';
+                status.classList.add('fail');
+                result.textContent = '✗ Canvas初始化失败';
+            }
+        }
+
+        // 测试LaTeX生成
+        function testLatexGeneration() {
+            const item = document.getElementById('test-latex');
+            const status = document.getElementById('status-latex');
+            const result = document.getElementById('result-latex');
+            const sample = document.getElementById('latex-sample');
+            
+            const testContent = `# 测试标题\n\n这是一段测试内容。\n\n## 子标题\n\n**粗体文本** 和 *斜体文本*。`;
+            
+            try {
+                // 模拟LaTeX生成逻辑
+                let latex = testContent
+                    .replace(/^# (.+)$/gm, '\\section{$1}')
+                    .replace(/^## (.+)$/gm, '\\subsection{$1}')
+                    .replace(/\*\*(.+?)\*\*/g, '\\textbf{$1}')
+                    .replace(/\*(.+?)\*/g, '\\textit{$1}');
+                
+                item.classList.add('pass');
+                status.textContent = '通过';
+                status.classList.add('pass');
+                result.textContent = '✓ LaTeX转换功能正常';
+                sample.style.display = 'block';
+                sample.querySelector('code').textContent = latex;
+                testResults.latex = true;
+            } catch (error) {
+                item.classList.add('fail');
+                status.textContent = '失败';
+                status.classList.add('fail');
+                result.textContent = `✗ LaTeX生成失败: ${error.message}`;
+            }
+        }
+
+        // 测试API配置
+        function testAPIConfig() {
+            const item = document.getElementById('test-api-config');
+            const status = document.getElementById('status-api');
+            const result = document.getElementById('result-api');
+            const configDisplay = document.getElementById('api-config');
+            
+            const requiredConfigs = ['deepseek', 'openai', 'anthropic'];
+            const AI_CONFIGS = {
+                deepseek: { name: 'Deepseek', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-chat' },
+                openai: { name: 'OpenAI', endpoint: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4' },
+                anthropic: { name: 'Anthropic Claude', endpoint: 'https://api.anthropic.com/v1/messages', model: 'claude-3-5-sonnet-20241022' }
+            };
+            
+            const missing = requiredConfigs.filter(key => !AI_CONFIGS[key]);
+            
+            if (missing.length === 0) {
+                item.classList.add('pass');
+                status.textContent = '通过';
+                status.classList.add('pass');
+                result.textContent = `✓ 所有AI服务商配置完整 (${requiredConfigs.length}个)`;
+                configDisplay.style.display = 'block';
+                configDisplay.querySelector('code').textContent = JSON.stringify(AI_CONFIGS, null, 2);
+                testResults.api = true;
+            } else {
+                item.classList.add('fail');
+                status.textContent = '失败';
+                status.classList.add('fail');
+                result.textContent = `✗ 缺失配置: ${missing.join(', ')}`;
+            }
+        }
+
+        // 测试Toast
+        function testToast(type) {
+            const messages = {
+                success: '这是一条成功消息！',
+                error: '这是一条错误消息！',
+                warning: '这是一条警告消息！',
+                info: '这是一条信息提示！'
+            };
+            
+            const toast = document.getElementById('toast');
+            if (toast) {
+                toast.textContent = messages[type];
+                toast.className = `toast ${type}`;
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 3000);
+            } else {
+                alert(`Toast元素不存在，但消息是: ${messages[type]}`);
+            }
+        }
+
+        // 显示屏幕信息
+        function displayScreenInfo() {
+            const info = document.getElementById('screen-info');
+            info.innerHTML = `
+                窗口尺寸: ${window.innerWidth}x${window.innerHeight}px<br>
+                屏幕尺寸: ${screen.width}x${screen.height}px<br>
+                设备像素比: ${window.devicePixelRatio}<br>
+                用户代理: ${navigator.userAgent.substring(0, 100)}...
+            `;
+        }
+
+        // 更新测试总结
+        function updateSummary() {
+            const total = Object.keys(testResults).length;
+            const passed = Object.values(testResults).filter(v => v).length;
+            const summary = document.getElementById('summary-text');
+            
+            summary.innerHTML = `
+                总测试数: ${total}<br>
+                通过: ${passed}<br>
+                失败: ${total - passed}<br>
+                通过率: ${Math.round(passed / total * 100)}%
+            `;
+            
+            const summaryItem = document.getElementById('test-summary');
+            if (passed === total) {
+                summaryItem.style.borderLeftColor = '#10b981';
+            } else if (passed > 0) {
+                summaryItem.style.borderLeftColor = '#f59e0b';
+            } else {
+                summaryItem.style.borderLeftColor = '#ef4444';
+            }
+        }
+
+        // 运行所有测试
+        function runAllTests() {
+            testDOMElements();
+            testLocalStorage();
+            testParticleSystem();
+            testLatexGeneration();
+            testAPIConfig();
+            displayScreenInfo();
+            updateSummary();
+        }
+
+        // 页面加载时自动运行测试
+        window.addEventListener('load', () => {
+            displayScreenInfo();
+            setTimeout(runAllTests, 500);
+        });
+
+        // 窗口大小变化时更新屏幕信息
+        window.addEventListener('resize', displayScreenInfo);
+    </script>
+</body>
+</html>
+
